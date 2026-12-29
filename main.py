@@ -18,6 +18,7 @@ from libs.ettutv import list_ettutv_main, list_ettutv_categories, list_ettutv_fi
 from libs.nikesk import list_nikesk_main, list_nikesk_category, list_nikesk_tournament, play_nikesk_stream, list_nikesk_live, get_nikesk_live_streams
 from libs.tipossk import list_tipossk_main, list_tipossk_live, list_tipossk_archiv, play_tipossk_stream, get_tipossk_live_streams
 from libs.hokejka import list_hokejka_main, list_hokejka_streams, play_hokejka_stream, play_hokejka_live, get_hokejka_live_streams
+from libs.hazena import list_hazena_main, list_hazena_category, list_hazena_competition, list_hazena_live, get_hazena_live_streams, play_hazena_stream
 
 _url = sys.argv[0]
 if len(sys.argv) > 1:
@@ -51,7 +52,8 @@ def list_live_streams(label):
         streams = streams + get_tipossk_live_streams()
     if addon.getSetting('hokejka') == 'true':
         streams = streams + get_hokejka_live_streams()
-
+    if addon.getSetting('hazena.tv') == 'true':
+        streams = streams + get_hazena_live_streams()
 
     streams  = sorted(streams, key=lambda d: d['startts']) 
     for stream in streams:
@@ -168,6 +170,12 @@ def list_menu():
         url = get_url(action='list_tipossk_main', label = 'Tipos.sk')  
         list_item.setArt({ 'thumb' : os.path.join(icons_dir , 'tipossk.png'), 'icon' : os.path.join(icons_dir , 'tipossk.png') })
         xbmcplugin.addDirectoryItem(_handle, url, list_item, True)
+    if addon.getSetting('hazena.tv') == 'true':
+        list_item = xbmcgui.ListItem(label = 'Hazena.tv')
+        url = get_url(action='list_hazena_main', label = 'Hazena.tv')  
+        list_item.setArt({ 'thumb' : os.path.join(icons_dir , 'hazenatv.png'), 'icon' : os.path.join(icons_dir , 'hazenatv.png') })
+        xbmcplugin.addDirectoryItem(_handle, url, list_item, True)
+
 
     if addon.getSetting('hide_settings') != 'true':
         list_item = xbmcgui.ListItem(label = 'Nastavení')
@@ -289,6 +297,18 @@ def router(paramstring):
             play_hokejka_stream(params['link'])
         elif params['action'] == 'play_hokejka_live':
             play_hokejka_live(params['link'])
+
+        elif params['action'] == 'list_hazena_main':
+            list_hazena_main(params['label'])
+        elif params['action'] == 'list_hazena_category':
+            list_hazena_category(params['label'], params['id'])
+        elif params['action'] == 'list_hazena_competition':
+            list_hazena_competition(params['label'], params['id'])
+        elif params['action'] == 'list_hazena_live':
+            list_hazena_live(params['label'])
+        elif params['action'] == 'play_hazena_stream':
+            play_hazena_stream(params['id'])
+
 
         elif params['action'] == 'list_settings':
             list_settings(params['label'])

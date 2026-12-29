@@ -1,4 +1,4 @@
-﻿<addon id="plugin.video.sportstreams" name="Sport Streams" provider-name="waladir" version="1.2.7">
+﻿<addon id="plugin.video.sportstreams" name="Sport Streams" provider-name="waladir" version="1.2.8">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="script.module.requests" version="2.22.0" />
@@ -20,10 +20,14 @@ Huste.tv (živé přenosy i archiv ze slovenských soutěží)
 Volej.tv (přenosy volejbalových soutěží)
 Ping-pong.tv (přenosy ze soutěží stolního tenisu)
 Tipos.sk (přenosy slovenského basketbalu)
+Hazena.tv (přenosy z české házené)
     </description>    
     <platform>all</platform>
     <source>https://github.com/waladir/plugin.video.sportstreams</source>
     <news>
+v1.2.8 (29.12.2026)
+- přidání archivu Hazena.tv
+
 v1.2.7 (31.10.2026)
 - oprava živého vysílání u HokejkaTV
 
@@ -37,9 +41,6 @@ v1.2.4 (19.9.2026)
 - oprava čtení live streamů u Tipos.sk
 - přepracování ČT4 Sport Plus na nové API
 - zobrazení budoucích streamů v HokejkaTV
-
-v1.2.3 (2.5.2026)
-- úprava zjišťování URL u live streamu TVcom
     </news>
     <assets>
         <icon>icon.png</icon>
